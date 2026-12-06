@@ -30,136 +30,10 @@
     <link rel="icon" href="./includes/assets/icons/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" id="main-stylesheet" href="">
     <link rel="stylesheet" id="color-stylesheet" href="">
-    <style id="dark-red-theme-override">
-        :root {
-            --bg-primary: #140507;
-            --bg-secondary: #22070b;
-            --bg-card: #2c090e;
-            --accent-red: #dc2626;
-            --accent-red-bright: #ef4444;
-            --accent-red-soft: #fca5a5;
-            --border-red: #7f1d1d;
-        }
-
-        html,
-        body,
-        main,
-        section,
-        #initial-screen,
-        #exploit-main-screen,
-        #site-footer {
-            background-color: #140507 !important;
-            color: #fef2f2 !important;
-        }
-
-        #exploit-status-panel,
-        #payloadsSection,
-        #choosejb-initial,
-        #about-popup,
-        #settings-popup,
-        #theme-popup,
-        #choose-fanThreshold,
-        .bg-gray-800 {
-            background-color: #24070b !important;
-            border: 1px solid #7f1d1d !important;
-        }
-
-        .bg-gray-700,
-        .bg-gray-700\/60,
-        .hover\:bg-gray-700:hover,
-        .settings-btn,
-        .about-btn,
-        .theme-btn,
-        #updateCache {
-            background-color: #3a0b12 !important;
-            border-color: #7f1d1d !important;
-        }
-
-        .settings-btn:hover,
-        .about-btn:hover,
-        .theme-btn:hover,
-        #updateCache:hover {
-            background-color: #520f19 !important;
-        }
-
-        #DebugConsole,
-        .bg-black\/50 {
-            background-color: #0b0203 !important;
-            border: 1px solid #5c1218 !important;
-        }
-
-        .bg-blue-600,
-        .hover\:bg-blue-700:hover,
-        #exploitRun,
-        #sendCustomPayloadBtn,
-        #close-about,
-        #close-settings,
-        #close-theme,
-        #close-fanChoose,
-        #scanPayLoader {
-            background-color: #b91c1c !important;
-            color: #ffffff !important;
-        }
-
-        .bg-blue-600:hover,
-        .hover\:bg-blue-700:hover,
-        #exploitRun:hover,
-        #sendCustomPayloadBtn:hover,
-        #close-about:hover,
-        #close-settings:hover,
-        #close-theme:hover,
-        #close-fanChoose:hover,
-        #scanPayLoader:hover {
-            background-color: #dc2626 !important;
-        }
-
-        .text-blue-400,
-        .text-blue-300 {
-            color: #f87171 !important;
-        }
-
-        #ps-logo {
-            fill: #ef4444 !important;
-            filter: drop-shadow(0 0 18px rgba(220, 38, 38, 0.55));
-        }
-
-        #ps-logo-container {
-            background-color: rgba(185, 28, 28, 0.12) !important;
-            border: 1px solid rgba(239, 68, 68, 0.35);
-        }
-
-        #ps-logo-container:hover {
-            background-color: rgba(220, 38, 38, 0.22) !important;
-        }
-
-        input[type="radio"],
-        input[type="checkbox"] {
-            accent-color: #dc2626 !important;
-        }
-
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: #140507;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #7f1d1d;
-            border-radius: 4px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: #b91c1c;
-        }
-    </style>
     <script>
         // Prevent "Theme Flash" by applying the href before the body renders
         var savedTheme = localStorage.getItem('theme') || "index";
-        var savedColor = "dark-red";
-        localStorage.setItem('color', savedColor);
+        var savedColor = localStorage.getItem('color') || "default";
         if (savedTheme) {
             document.getElementById('main-stylesheet').setAttribute('href', './includes/css/layouts/' + savedTheme + '.css');
         }
@@ -872,10 +746,6 @@
                         <input type="radio" name="colorTheme" value="catppuccino" onchange="setTheme(this.value);">
                         <p id="catppuccinoColor">Catppuccino</p>
                     </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="colorTheme" value="dark-red" checked onchange="setTheme(this.value);">
-                        <p id="darkRedColor">Dark Red</p>
-                    </label>
                 </div>
             </div>
             <button onclick="themePopup()"
@@ -1005,10 +875,6 @@
             if (window.abortLoading) return;
             if (typeof loadSettings === 'function') {
                 loadSettings();
-            }
-            var colorLink = document.getElementById('color-stylesheet');
-            if (colorLink) {
-                colorLink.setAttribute('href', './includes/css/colors/dark-red.css');
             }
         });
     </script>
